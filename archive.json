@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-10-25T02:44:53.937885+00:00",
+  "timestamp": "2026-11-19T05:29:32.335448+00:00",
   "repo": "arks-org/arkspec",
   "labels": [
     {
@@ -93,9 +93,17 @@
       "labels": [],
       "body": "Today I ended up doing a deep dive into the ARK identifier syntax in order to figure out how to put together a regular expression for a Wikidata property to only match valid ARK identifiers, and doing this based on the current text of the specification took quite a bit more close reading than is ideal. In the process of trying to make sense of it I put together an ABNF description of the syntax, so I figured I might as well offer it for possible incorporation into the spec. This uses the ABNF syntax described in [RFC 5234](https://doi.org/10.17487/rfc5234). It's a bit rough and covers the normalized form except for also representing the `ark:/` form of the prefix, but I think it's a reasonable initial draft. Is there any interest in including something like this?\n\n```\nark = ark-label-part naan \"/\" name-part\nark-label-part = \"ark:\" [\"/\"]\nname-part = [shoulder] blade\nblade = name-component [qualifiers]\nname-component = 1*(character-or-pct-encoded)\nnaan = 1*(DIGIT / beta)\nbeta = \"b\" / \"c\" / \"d\" / \"f\" / \"g\" / \"h\" / \"j\" / \"k\" / \"m\" / \"n\" / \"p\" / \"q\" / \"r\" / \"s\" / \"t\" / \"v\" / \"w\" / \"x\" / \"z\"\n  ; must be lowercase in normalized form\nshoulder = name-component\nqualifiers = 1*qualifier\nqualifier = component-path [variant-path] / variant-path\ncomponent-path = \"/\" name-component\nvariant-path = \".\" name-component\ncharacter-or-pct-encoded = non-reserved / pct-encoded\nnon-reserved = ALPHA / DIGIT / \"=\" / \"~\" / \"*\" / \"+\" / \"@\" / \"_\" / \"$\"\npct-encoded = \"%\" HEXDIG HEXDIG\n```",
       "createdAt": "2026-08-23T08:37:40Z",
-      "updatedAt": "2026-08-23T08:37:40Z",
+      "updatedAt": "2026-11-18T22:58:05Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "ranbo",
+          "authorAssociation": "NONE",
+          "body": "The above grammar is missing support for \":\" in the ark name (used heavily by FamilySearch) and for \"-\" (supposed to be treated as \"insignificant\" and removed during normalization for comparison, but is allowed and also used heavily by FamilySearch). It also allows variants before continued paths. Here is an updated grammar that hopefully fixes those issues. It also supports a full URL, including the hostname and optional query parameters, such as `https://www.familysearch.org/ark:/61903/1:1:Q2MQ-SLNZ?lang=en`\n\n```\nark-url        = [nma] ark [query]\nnma            = (\"https://\" / \"http://\") host *(\"/\" segment) \"/\"\n                 ; host, segment: as defined in RFC 3986\nquery          = \"?\" *VCHAR                 ; includes \"?info\"; not part of the ARK\n\nark            = ark-label naan \"/\" name [qualifiers]\nark-label      = \"ark:\" [\"/\"]               ; \"ark:/\" is the classic form\nnaan           = 1*betanumeric              ; all assigned NAANs are 5 digits\nbetanumeric    = DIGIT / \"b\" / \"c\" / \"d\" / \"f\" / \"g\" / \"h\" / \"j\" / \"k\" / \"m\"\n               / \"n\" / \"p\" / \"q\" / \"r\" / \"s\" / \"t\" / \"v\" / \"w\" / \"x\" / \"z\"\n\nname           = 1*name-char                ; shoulder + blade, no delimiter between them\nqualifiers     = 1*component-path *variant-path / 1*variant-path\ncomponent-path = \"/\" 1*name-char\nvariant-path   = \".\" 1*name-char\n\nname-char      = ALPHA / DIGIT\n               / \"=\" / \"~\" / \"*\" / \"+\" / \"@\" / \"_\" / \"$\" / \":\"\n               / \"-\"                        ; insignificant; removed in normalization\n               / pct-encoded\npct-encoded    = \"%\" HEXDIG HEXDIG          ; uppercase hex in normalized form\n```\n",
+          "createdAt": "2026-11-18T22:52:15Z",
+          "updatedAt": "2026-11-18T22:58:05Z"
+        }
+      ]
     }
   ],
   "pulls": [

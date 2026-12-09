@@ -1,0 +1,21 @@
+{
+  "name": "@arks-org/ark-url",
+  "version": "0.1.0",
+  "description": "Dependency-free parser and builder for ARK (Archival Resource Key) URLs.",
+  "type": "module",
+  "main": "./src/ArkUrl.js",
+  "types": "./src/ArkUrl.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/ArkUrl.d.ts",
+      "default": "./src/ArkUrl.js"
+    }
+  },
+  "files": ["src"],
+  "engines": { "node": ">=15" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "BSD-2-Clause",
+  "keywords": ["ark", "archival resource key", "identifier", "parser"]
+}

@@ -1,4 +1,4 @@
-<!-- regenerate: on (set to off if you edit this file) -->
+<!-- regenerate: off (set to off if you edit this file) -->
 
 # The ARK Identifier Scheme
 
@@ -17,6 +17,11 @@ See the
 
 The contributing file also has tips on how to make contributions, if you
 don't already know how to do that.
+
+## ARK URL Parsers
+
+Libraries for parsing and constructing ARK URLs are available in
+[Java, Python, and JavaScript](parsers/README.md), in case you find them helpful.
 
 ## Command Line Usage
 

@@ -5,8 +5,8 @@
 Network Working Group                                           J. Kunze
 Internet-Draft                                         Drexel University
 Intended status: Informational                                 E. Bermès
-Expires: 26 April 2027                       École nationale des Chartes
-                                                         23 October 2026
+Expires: 12 June 2027                        École nationale des Chartes
+                                                         9 December 2026
 
 
                        The ARK Identifier Scheme
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 26 April 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 

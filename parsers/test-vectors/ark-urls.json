@@ -1,0 +1,146 @@
+{
+  "_comment": "Shared by the Java, Python and JavaScript test suites. 'valid' cases list every expected getter value (null = absent) and the expected normalize() result. 'invalid' cases must be rejected.",
+  "valid": [
+    {
+      "input": "https://familysearch.org/ark:/61903/1:2:MMXZ-YMY/v2/p3.gx.xml?lang=en&collectionId=32322",
+      "baseUrl": "https://familysearch.org", "isClassicArk": true, "naan": "61903",
+      "name": "1:2:MMXZ-YMY", "subParts": ["v2", "p3"], "variant": "gx.xml",
+      "queryParameters": "lang=en&collectionId=32322",
+      "normalized": "ark:61903/1:2:MMXZYMY/v2/p3.gx.xml"
+    },
+    {
+      "input": "ark:61903/12345",
+      "baseUrl": null, "isClassicArk": false, "naan": "61903",
+      "name": "12345", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:61903/12345"
+    },
+    {
+      "input": "ark:/61903/12345",
+      "baseUrl": null, "isClassicArk": true, "naan": "61903",
+      "name": "12345", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:61903/12345"
+    },
+    {
+      "input": "https://www.familysearch.org/ark:/61903/1:1:Q2MQ-SLNZ?lang=en",
+      "baseUrl": "https://www.familysearch.org", "isClassicArk": true, "naan": "61903",
+      "name": "1:1:Q2MQ-SLNZ", "subParts": null, "variant": null, "queryParameters": "lang=en",
+      "normalized": "ark:61903/1:1:Q2MQSLNZ"
+    },
+    {
+      "input": "http://example.org:8080/resolver/v1/ark:/13030/tf5p30086k.pdf",
+      "baseUrl": "http://example.org:8080/resolver/v1", "isClassicArk": true, "naan": "13030",
+      "name": "tf5p30086k", "subParts": null, "variant": "pdf", "queryParameters": null,
+      "normalized": "ark:13030/tf5p30086k.pdf"
+    },
+    {
+      "input": "https://n2t.net/ark:/12345/x6np1wh8k/c3/s5.v2.xml",
+      "baseUrl": "https://n2t.net", "isClassicArk": true, "naan": "12345",
+      "name": "x6np1wh8k", "subParts": ["c3", "s5"], "variant": "v2.xml", "queryParameters": null,
+      "normalized": "ark:12345/x6np1wh8k/c3/s5.v2.xml"
+    },
+    {
+      "input": "ark:/12345/abc.def",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": null, "variant": "def", "queryParameters": null,
+      "normalized": "ark:12345/abc.def"
+    },
+    {
+      "input": "ark:/12345/abc/def",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": ["def"], "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/abc/def"
+    },
+    {
+      "input": "https://example.org/ark:/12345/abc?info",
+      "baseUrl": "https://example.org", "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": null, "variant": null, "queryParameters": "info",
+      "normalized": "ark:12345/abc"
+    },
+    {
+      "input": "ark:/12345/abc?",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/abc"
+    },
+    {
+      "input": "ark:/12345/a-b=c~d*e+f@g_h$i%2Fj",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "a-b=c~d*e+f@g_h$i%2Fj", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/ab=c~d*e+f@g_h$i%2Fj"
+    },
+    {
+      "input": "ARK:/12345/AbC",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "AbC", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/AbC"
+    },
+    {
+      "input": "https://example.org/ark:/ark:/12345/abc",
+      "baseUrl": "https://example.org/ark:", "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/abc"
+    },
+    {
+      "input": "ark:/b3b3b/x",
+      "baseUrl": null, "isClassicArk": true, "naan": "b3b3b",
+      "name": "x", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:b3b3b/x"
+    },
+    {
+      "input": "https://example.org/ark:/B3B3B/x?a=b",
+      "baseUrl": "https://example.org", "isClassicArk": true, "naan": "B3B3B",
+      "name": "x", "subParts": null, "variant": null, "queryParameters": "a=b",
+      "normalized": "ark:b3b3b/x"
+    },
+    {
+      "input": "ark:/12345/a%2fb%c3%A9",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "a%2fb%c3%A9", "subParts": null, "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/a%2Fb%C3%A9"
+    },
+    {
+      "input": "ark:/12345/abc/-/def",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": ["-", "def"], "variant": null, "queryParameters": null,
+      "normalized": "ark:12345/abc/def"
+    },
+    {
+      "input": "ark:/12345/abc.-",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "abc", "subParts": null, "variant": "-", "queryParameters": null,
+      "normalized": "ark:12345/abc"
+    },
+    {
+      "input": "ark:/12345/-a-.b-c.-d",
+      "baseUrl": null, "isClassicArk": true, "naan": "12345",
+      "name": "-a-", "subParts": null, "variant": "b-c.-d", "queryParameters": null,
+      "normalized": "ark:12345/a.bc.d"
+    }
+  ],
+  "invalid": [
+    "",
+    "ark:",
+    "ark:/",
+    "ark:61903",
+    "ark:61903/",
+    "ark:/61903/",
+    "ark:/61903/abc/",
+    "ark:/61903/abc/.xml",
+    "ark:/61903/abc..xml",
+    "ark:/61903/abc.xml/def",
+    "ark:/61903/abc def",
+    "ark:/61903/ab%2",
+    "ark:/61903/ab%zz",
+    "ark:/61903/ab#frag/x",
+    "ark:/a1234/abc",
+    "ark://61903/abc",
+    "/ark:/61903/abc",
+    "example.org/ark:/61903/abc",
+    "ftp://example.org/ark:/61903/abc",
+    "https:///ark:/61903/abc",
+    "https://example.org/ark:/61903/abc?a b",
+    "https://example.org/61903/abc",
+    "https://example.org/ark:/61903/abc\n",
+    "doi:10.1000/182"
+  ]
+}

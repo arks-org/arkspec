@@ -22,3 +22,9 @@ draft-kunze-ark.xml
 package-lock.json
 report.xml
 !requirements.txt
+
+# parsers/
+parsers/java/target/
+parsers/javascript/node_modules/
+__pycache__/
+*.egg-info/

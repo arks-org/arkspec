@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-19T05:29:32.335448+00:00",
+  "timestamp": "2026-12-10T12:31:02.540011+00:00",
   "repo": "arks-org/arkspec",
   "labels": [
     {
@@ -282,6 +282,34 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOGnqRK88AAAABVi93uQ",
+      "title": "Add ARK URL parsers in Java, Python and JavaScript",
+      "url": "https://github.com/arks-org/arkspec/pull/7",
+      "state": "MERGED",
+      "author": "ranbo",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "## Summary\n\nAdds small, dependency-free libraries for parsing and constructing ARK URLs, implementing the `ark-url` grammar proposed in #6.\n\n- `parsers/java` (Maven, Java 8+), `parsers/python` (3.8+), `parsers/javascript` (ES module, Node 15+)\n- Each exposes the NMA/base URL, classic-form flag (`ark:/` vs `ark:`), NAAN, name, sub-parts, variant and query. Absent parts are `null`/`None`, so `ark:61903/12345` is valid.\n- `ArkUrl.create(...)` builds a URL from parts; `normalize()` returns the normalized ARK string per the draft's \"Normalization and Lexical Equivalence\" section (NMA and query dropped, `ark:` label, lowercase NAAN, uppercase `%xx`, hyphens removed, structural characters collapsed).\n- All three share test vectors in `parsers/test-vectors/ark-urls.json` so the implementations stay in agreement.\n- `README.md` gains a short section linking to `parsers/README.md`. Its `regenerate` flag is set to `off` since the file is now hand-edited.\n\nThe grammar is documented in `parsers/README.md`. This PR does not change `draft-kunze-ark.md`.\n\n## Notes\n\n- Parsing is strict to the grammar; ABNF literals are case-insensitive, and an optional `:port` is accepted on the host.\n- Inflection removal (normalization step 7) is resolver-specific and not implemented.\n- Package names (`org.arks:ark-url`, `ark-url`, `@arks-org/ark-url`) are placeholders; nothing is published.\n\n## Test plan\n\n- [x] `mvn test` in `parsers/java`\n- [x] `PYTHONPATH=src python -m unittest discover -s tests` in `parsers/python`\n- [x] `npm test` in `parsers/javascript`\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+      "createdAt": "2026-12-09T19:41:42Z",
+      "updatedAt": "2026-12-09T19:42:11Z",
+      "baseRepository": "arks-org/arkspec",
+      "baseRefName": "main",
+      "baseRefOid": "72c8afb9cd6e3cedd61fbe374b79e002d5e2e9f3",
+      "headRepository": "arks-org/arkspec",
+      "headRefName": "parsers",
+      "headRefOid": "898dfe57a029e54e71f859212910f677215452a1",
+      "closedAt": "2026-12-09T19:42:11Z",
+      "mergedAt": "2026-12-09T19:42:11Z",
+      "mergedBy": "ranbo",
+      "mergeCommit": {
+        "oid": "b9797c6f282e618286a289a5346b7ccda9252ffb"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
